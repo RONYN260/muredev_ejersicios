@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para Araceli 🌼</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: parpadeoEstrella 3s infinite;
+            z-index: 1;
+        }
+
+        @keyframes parpadeoEstrella {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .contenedor {
+            text-align: center;
+            background: rgba(10, 14, 39, 0.9);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 235, 59, 0.2);
+            max-width: 650px;
+            z-index: 10;
+            border: 2px solid rgba(255, 235, 59, 0.3);
+        }
+
+        h1 {
+            color: #ffeb3b;
+            font-size: 36px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 235, 59, 0.6);
+            animation: brilloTitulo 2s ease-in-out infinite;
+        }
+
+        @keyframes brilloTitulo {
+            0%, 100% { text-shadow: 0 0 15px rgba(255, 235, 59, 0.6); }
+            50% { text-shadow: 0 0 25px rgba(255, 235, 59, 0.9); }
+        }
+
+        .subtitulo {
+            color: #ff6b9d;
+            font-size: 20px;
+            margin-bottom: 35px;
+            font-weight: bold;
+        }
+
+       .flores-container {
+    position: relative;
+    width: 650px;
+    height: 350px;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: space-between; /* Ahora se distribuyen en fila */
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.flor-group {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.flor-group:hover {
+    filter: brightness(1.2);
+    transform: scale(1.1);
+}
+
+
+        .flor1 {
+            bottom: 0;
+            left: 20px;
+            animation: flotacionFlor1 3.5s ease-in-out infinite;
+        }
+
+        .flor2 {
+            bottom: 40px;
+            left: 120px;
+            animation: flotacionFlor2 3.8s ease-in-out infinite;
+        }
+
+        .flor3 {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flotacionFlor3 4s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .flor4 {
+            bottom: 40px;
+            right: 120px;
+            animation: flotacionFlor4 3.6s ease-in-out infinite;
+        }
+
+        .flor5 {
+            bottom: 0;
+            right: 20px;
+            animation: flotacionFlor5 3.9s ease-in-out infinite;
+        }
+
+        @keyframes flotacionFlor1 {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-20px) rotateZ(2deg); }
+        }
+
+        @keyframes flotacionFlor2 {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-18px) rotateZ(-1.5deg); }
+        }
+
+        @keyframes flotacionFlor3 {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-25px); }
+        }
+
+        @keyframes flotacionFlor4 {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-18px) rotateZ(1.5deg); }
+        }
+
+        @keyframes flotacionFlor5 {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-20px) rotateZ(-2deg); }
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 30px rgba(255, 235, 59, 0.3));
+            transition: filter 0.3s ease;
+        }
+
+        .flor-group:hover svg {
+            filter: drop-shadow(0 15px 40px rgba(255, 235, 59, 0.5));
+        }
+
+        /* Pétalos */
+        .petalo {
+            transform-origin: center bottom;
+            opacity: 0;
+            animation: abrirPetalo 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            cursor: pointer;
+        }
+
+        .petalo1 { animation-delay: 0.1s; }
+        .petalo2 { animation-delay: 0.2s; }
+        .petalo3 { animation-delay: 0.3s; }
+        .petalo4 { animation-delay: 0.4s; }
+        .petalo5 { animation-delay: 0.5s; }
+        .petalo6 { animation-delay: 0.6s; }
+
+        @keyframes abrirPetalo {
+            0% {
+                opacity: 0;
+                transform: scaleY(0.1) scaleX(0.8);
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 1;
+                transform: scaleY(1) scaleX(1);
+            }
+        }
+
+        .centro {
+            opacity: 0;
+            animation: aparicionCentro 0.8s ease-out 0.7s forwards;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .centro:hover {
+            filter: brightness(1.3);
+        }
+
+        @keyframes aparicionCentro {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .tallo {
+            opacity: 0;
+            animation: crecimientoTallo 1.3s ease-out forwards;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes crecimientoTallo {
+            0% {
+                opacity: 0;
+                stroke-dasharray: 100;
+                stroke-dashoffset: 100;
+            }
+            100% {
+                opacity: 1;
+                stroke-dasharray: 100;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .hojas {
+            opacity: 0;
+            animation: aparicionHojas 1s ease-out forwards;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes aparicionHojas {
+            0% {
+                opacity: 0;
+                stroke-dasharray: 50;
+                stroke-dashoffset: 50;
+            }
+            100% {
+                opacity: 1;
+                stroke-dasharray: 50;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .btn-mensaje {
+            padding: 14px 35px;
+            font-size: 17px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #0a0e27;
+            background: linear-gradient(135deg, #ffeb3b 0%, #fbc02d 100%);
+            box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4);
+            border: 2px solid rgba(255, 235, 59, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-mensaje:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 10px 35px rgba(255, 235, 59, 0.7);
+            background: linear-gradient(135deg, #ffeb3b 0%, #fff176 100%);
+        }
+
+        .btn-mensaje:active {
+            transform: scale(0.95);
+        }
+
+        .mensaje {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffeb3b 0%, #fbc02d 100%);
+            border-radius: 20px;
+            color: #0a0e27;
+            font-size: 19px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: aparicion 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(255, 235, 59, 0.5);
+            font-weight: 600;
+            line-height: 1.5;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .corazones {
+            position: fixed;
+            pointer-events: none;
+            font-size: 28px;
+            animation: caida 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: 100;
+        }
+
+        @keyframes aparicion {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes caida {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(700px) rotateZ(360deg);
+            }
+        }
+
+        .particula {
+            position: fixed;
+            pointer-events: none;
+            font-size: 16px;
+            animation: flotarParticula 2.5s ease-out forwards;
+        }
+
+        @keyframes flotarParticula {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) translateX(100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>💛 Para Araceli 💛</h1>
+        <p class="subtitulo">Tú eres mi felicidad ❤️</p>
+
+        <div class="flores-container" id="floresContainer">
+            <!-- Las flores se crearán con JavaScript -->
+        </div>
+
+        <button class="btn-mensaje" onclick="mostrarMensaje()">Ver Mensaje 💌</button>
+
+        <div id="mensaje-container"></div>
+    </div>
+
+    <script>
+        // Array de mensajes
+        const mensajes = [
+            "Las flores amarillas simbolizan la felicidad. Tú eres mi felicidad 💛",
+            "¡Araceli, eres hermosa! 💕",
+            "Tu sonrisa ilumina mi día ✨",
+            "Eres lo mejor que me pasó 💗",
+            "Te amo mucho 💖",
+            "¡Eres mi flor favorita! 🌼",
+            "Cada día contigo es especial 🌟",
+            "Tu belleza no tiene comparación 💫",
+            "Gracias por ser parte de mi vida 🌸",
+            "Eres mi razón de sonreír 😊"
+        ];
+
+        // Función para crear estrellas aleatorias
+        function crearEstrellas() {
+            const numEstrellas = 60;
+            for (let i = 0; i < numEstrellas; i++) {
+                const star = document.createElement('div');
+                star.className = 'stars';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Función para crear una flor
+        function crearFlor(posicion, tamaño) {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("viewBox", "0 0 140 220");
+            svg.setAttribute("xmlns", svgNS);
+            
+            const escala = tamaño === 'grande' ? 1.2 : tamaño === 'mediano' ? 1 : 0.9;
+            const offsetY = tamaño === 'grande' ? -20 : tamaño === 'mediano' ? 0 : 10;
+
+            // Tallo
+            const tallo = document.createElementNS(svgNS, "path");
+            tallo.setAttribute("class", "tallo");
+            tallo.setAttribute("d", `M 70 90 Q 65 140 60 180`);
+            tallo.setAttribute("stroke", "#00b894");
+            tallo.setAttribute("stroke-width", tamaño === 'grande' ? "6" : "5");
+            tallo.setAttribute("fill", "none");
+            tallo.setAttribute("stroke-dasharray", "90");
+            svg.appendChild(tallo);
+
+            // Hojas
+            const hojaIzq = document.createElementNS(svgNS, "path");
+            hojaIzq.setAttribute("class", "hojas");
+            hojaIzq.setAttribute("d", `M 60 130 Q 35 120 28 150`);
+            hojaIzq.setAttribute("stroke", "#00b894");
+            hojaIzq.setAttribute("stroke-width", tamaño === 'grande' ? "4" : "3.5");
+            hojaIzq.setAttribute("fill", "none");
+            hojaIzq.setAttribute("stroke-dasharray", "50");
+            svg.appendChild(hojaIzq);
+
+            const hojaDer = document.createElementNS(svgNS, "path");
+            hojaDer.setAttribute("class", "hojas");
+            hojaDer.setAttribute("d", `M 80 135 Q 105 125 115 155`);
+            hojaDer.setAttribute("stroke", "#1abc9c");
+            hojaDer.setAttribute("stroke-width", tamaño === 'grande' ? "4" : "3.5");
+            hojaDer.setAttribute("fill", "none");
+            hojaDer.setAttribute("stroke-dasharray", "50");
+            svg.appendChild(hojaDer);
+
+            // Pétalos
+            const petalos = [
+                { cx: 70, cy: 25, r: escala * 14 },
+                { cx: 95, cy: 45, r: escala * 14, rotate: 60 },
+                { cx: 100, cy: 80, r: escala * 14, rotate: 120 },
+                { cx: 70, cy: 100, r: escala * 14, rotate: 180 },
+                { cx: 40, cy: 80, r: escala * 14, rotate: 240 },
+                { cx: 45, cy: 45, r: escala * 14, rotate: 300 }
+            ];
+
+            petalos.forEach((petalo, index) => {
+                const ellipse = document.createElementNS(svgNS, "ellipse");
+                ellipse.setAttribute("class", `petalo petalo${index + 1}`);
+                ellipse.setAttribute("cx", petalo.cx);
+                ellipse.setAttribute("cy", petalo.cy);
+                ellipse.setAttribute("rx", petalo.r);
+                ellipse.setAttribute("ry", petalo.r * 1.8);
+                ellipse.setAttribute("fill", "#ffeb3b");
+                if (petalo.rotate) {
+                    ellipse.setAttribute("transform", `rotate(${petalo.rotate} ${petalo.cx} ${petalo.cy})`);
+                }
+                ellipse.addEventListener('click', () => crearParticulasFlor(event));
+                svg.appendChild(ellipse);
+            });
+
+            // Centro
+            const centro = document.createElementNS(svgNS, "circle");
+            centro.setAttribute("class", "centro");
+            centro.setAttribute("cx", "70");
+            centro.setAttribute("cy", "65");
+            centro.setAttribute("r", escala * 12);
+            centro.setAttribute("fill", "#fbc02d");
+            centro.addEventListener('click', () => crearParticulasFlor(event));
+            svg.appendChild(centro);
+
+            const grupoFlor = document.createElement('div');
+            grupoFlor.className = `flor-group flor${posicion === 0 ? '1' : posicion === 1 ? '2' : '3'}`;
+            grupoFlor.style.width = (120 * escala) + 'px';
+            grupoFlor.style.height = (180 * escala) + 'px';
+            grupoFlor.appendChild(svg);
+            grupoFlor.addEventListener('click', mostrarMensaje);
+
+            return grupoFlor;
+        }
+
+        // Función para mostrar mensaje aleatorio
+        function mostrarMensaje() {
+            const mensajeAleatorio = mensajes[Math.floor(Math.random() * mensajes.length)];
+            const container = document.getElementById('mensaje-container');
+            container.innerHTML = `<div class="mensaje">${mensajeAleatorio}</div>`;
+            crearCorazones();
+        }
+
+        // Función para crear corazones
+        function crearCorazones() {
+            for (let i = 0; i < 8; i++) {
+                const corazon = document.createElement('div');
+                corazon.textContent = '❤️';
+                corazon.className = 'corazones';
+                corazon.style.left = Math.random() * window.innerWidth + 'px';
+                corazon.style.top = '0px';
+                corazon.style.animationDelay = (i * 0.15) + 's';
+                document.body.appendChild(corazon);
+                
+                setTimeout(() => corazon.remove(), 3500);
+            }
+        }
+
+        // Función para crear partículas al hacer clic en los pétalos
+        function crearParticulasFlor(event) {
+            const simbolos = ['✨', '💛', '🌟', '💫'];
+            
+            for (let i = 0; i < 3; i++) {
+                const particula = document.createElement('div');
+                particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+                particula.className = 'particula';
+                particula.style.left = event.clientX + 'px';
+                particula.style.top = event.clientY + 'px';
+                particula.style.animationDelay = (i * 0.1) + 's';
+                document.body.appendChild(particula);
+                
+                setTimeout(() => particula.remove(), 2500);
+            }
+        }
+
+        // Inicializar al cargar la página
+// Inicializar al cargar la página
+window.addEventListener('load', () => {
+    crearEstrellas();
+
+    const container = document.getElementById('floresContainer');
+    
+    // 5 flores centradas y ordenadas
+    container.appendChild(crearFlor(0, 'pequeño'));
+    container.appendChild(crearFlor(1, 'mediano'));
+    container.appendChild(crearFlor(2, 'grande'));
+    container.appendChild(crearFlor(3, 'mediano'));
+    container.appendChild(crearFlor(4, 'pequeño'));
+
+    setTimeout(() => mostrarMensaje(), 1500);
+});
+
+    </script>
+</body>
+</html>
